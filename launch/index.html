@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midas Media — Brand Starter</title>
+<meta name="description" content="A planned month of posts, stories and reels across two platforms, built on a proper brand kit — for one flat fee.">
+<style>
+@font-face{font-family:"Greconian";src:url(assets/fonts/Greconian-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Montserrat";src:url(assets/fonts/Montserrat-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Montserrat";src:url(assets/fonts/Montserrat-Medium.ttf) format("truetype");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:"Montserrat";src:url(assets/fonts/Montserrat-SemiBold.ttf) format("truetype");font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:"Montserrat";src:url(assets/fonts/Montserrat-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:"Montserrat";src:url(assets/fonts/Montserrat-ExtraBold.ttf) format("truetype");font-weight:800;font-style:normal;font-display:swap;}
+
+:root{
+  --navy:#002333; --navy-deep:#00182a; --navy-soft:#0b3245;
+  --gold:#c79c51; --gold-light:#e2c48a;
+  --cream:#f7f2e8; --white:#ffffff; --muted:#9fb0ba;
+  --cream-50:rgba(247,242,232,.5); --cream-70:rgba(247,242,232,.7); --cream-75:rgba(247,242,232,.75);
+  --navy-15:rgba(0,35,51,.15); --navy-20:rgba(0,35,51,.2); --navy-70:rgba(0,35,51,.7); --navy-80:rgba(0,35,51,.8);
+  --gold-20:rgba(199,156,81,.2); --gold-40:rgba(199,156,81,.4);
+  --font-display:"Greconian",Georgia,serif; --font-body:"Montserrat",system-ui,sans-serif;
+  --radius-field:12px; --radius-badge:16px; --radius-card:24px; --radius-panel:32px; --radius-pill:9999px;
+  --shadow-image:0 40px 80px -20px rgba(0,24,42,.7);
+  --shadow-float:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);
+  --shadow-control:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);
+  --gutter:20px; --section-py:96px;
+}
+@media (min-width:640px){ :root{ --gutter:32px; --section-py:128px; } }
+
+*{box-sizing:border-box;}
+body{margin:0;background:var(--cream);font-family:var(--font-body);color:var(--navy);-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--gutter);}
+.eyebrow{font:600 12px/16px var(--font-body);letter-spacing:.3em;text-transform:uppercase;}
+.h-hero{font:400 clamp(2.6rem,6vw,5.25rem)/1.02 var(--font-display);margin:0;}
+.h-section{font:400 clamp(2.25rem,4vw,3rem)/1.05 var(--font-display);margin:0;}
+.h-card{font:400 clamp(1.6rem,2.6vw,1.875rem)/1.25 var(--font-display);margin:0;}
+.h-sm{font:400 24px/1.25 var(--font-display);margin:0;}
+.body-lg{font:400 18px/1.625 var(--font-body);}
+.body-sm{font:500 14px/20px var(--font-body);}
+.gold{color:var(--gold);}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:var(--radius-pill);font:700 14px/20px var(--font-body);letter-spacing:.05em;text-transform:uppercase;padding:16px 28px;transition:transform .2s ease,background .2s ease;border:none;cursor:pointer;}
+.btn-arrow{transition:transform .2s ease;}
+.btn:hover .btn-arrow{transform:translateX(4px);}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--gold);color:var(--navy);box-shadow:var(--shadow-control);}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid var(--gold-40);}
+.btn-ghost:hover{border-color:var(--gold);}
+.btn-outline-navy{background:transparent;color:var(--navy);border:1px solid var(--navy-20);}
+.btn-outline-navy:hover{border-color:var(--navy);}
+.textlink{color:var(--gold);font:700 14px/20px var(--font-body);letter-spacing:.05em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;}
+.textlink:hover{color:var(--gold-light);}
+.panel-img{border-radius:var(--radius-panel);overflow:hidden;box-shadow:var(--shadow-image);}
+.section{padding-block:var(--section-py);position:relative;}
+.rule{width:40px;height:2px;background:var(--gold);display:inline-block;margin-right:12px;vertical-align:middle;}
+
+/* Greek key texture */
+.gk{position:absolute;inset:0;background-repeat:repeat;background-size:40px 40px;pointer-events:none;z-index:0;}
+.gk-navy{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 36 H36 V4 H8 V28 H28 V12 H16 V20' fill='none' stroke='%230b3245' stroke-width='4' stroke-linecap='square'/%3E%3C/svg%3E");}
+.gk-gold{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 36 H36 V4 H8 V28 H28 V12 H16 V20' fill='none' stroke='%23002333' stroke-width='4' stroke-linecap='square' opacity='0.08'/%3E%3C/svg%3E");}
+.rel{position:relative;z-index:1;}
+
+/* Nav */
+.nav{background:var(--navy);padding-block:18px;}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.lockup{display:flex;align-items:center;gap:12px;}
+.lockup img.king{height:36px;width:auto;}
+.lockup img.word{height:18px;width:auto;}
+.lockup-sub{font:500 9.6px/12px var(--font-body);letter-spacing:.18em;color:var(--cream-70);text-transform:uppercase;margin-top:2px;}
+.nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+.nav-links a{font:500 14px/20px var(--font-body);color:var(--cream-75);}
+.nav-links a:hover{color:var(--gold);}
+@media (max-width:760px){ .nav-links{display:none;} }
+
+/* Hero */
+.hero{background:var(--navy);padding-top:72px;padding-bottom:0;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-bottom:88px;}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+.hero-copy .eyebrow{color:var(--gold);margin-bottom:18px;display:block;}
+.hero-copy h1{color:var(--cream);margin-bottom:22px;}
+.hero-copy p{color:var(--cream-75);max-width:46ch;margin:0 0 32px;}
+.hero-ctas{display:flex;gap:28px;align-items:center;flex-wrap:wrap;}
+.hero-art{position:relative;}
+.hero-slab{position:absolute;right:-14%;top:8%;width:120%;height:84%;background:var(--gold);transform:rotate(-7deg);border-radius:40px;z-index:0;}
+.hero-art img{position:relative;z-index:1;}
+
+/* Ticker */
+.ticker{background:var(--gold);overflow:hidden;padding-block:18px;}
+.ticker-track{display:flex;gap:40px;white-space:nowrap;animation:scroll 32s linear infinite;width:max-content;}
+.ticker span{font:400 24px/1 var(--font-display);color:var(--navy);}
+.ticker .dot{color:var(--navy-70);font-family:var(--font-body);}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion:reduce){ .ticker-track{animation:none;} }
+
+/* Grids */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gutter);}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--gutter);}
+.card{background:var(--white);border:1px solid var(--navy-15);border-radius:var(--radius-card);padding:28px;}
+.card-dark{background:var(--navy-deep);color:var(--cream);border-radius:var(--radius-card);padding:28px;border:1px solid var(--gold-40);}
+.num-badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold);font:700 16px var(--font-body);margin-bottom:16px;}
+.stack-head{margin-bottom:var(--gutter);max-width:62ch;}
+.stack-head .eyebrow{color:var(--navy);margin-bottom:14px;display:block;}
+.stack-head h2{margin-bottom:0;}
+
+/* Process (gold ground) */
+.process{background:var(--gold);}
+.process .stack-head .eyebrow{color:var(--navy);}
+.step{display:flex;flex-direction:column;gap:10px;background:rgba(0,35,51,.1);border:1px solid rgba(0,35,51,.16);border-radius:var(--radius-card);padding:28px;}
+.step-num{font:800 56px/1 var(--font-body);color:var(--white);text-shadow:0 2px 12px rgba(0,24,42,.3);}
+.step h3{color:var(--navy);}
+.step p{color:var(--navy);opacity:.82;margin:0;font:400 15px/1.5 var(--font-body);}
+
+/* Feature cards */
+.feat-card{position:relative;background:var(--white);border-radius:var(--radius-card);padding:32px 28px;overflow:hidden;box-shadow:0 1px 2px rgba(0,35,51,.08);transition:box-shadow .25s ease,transform .25s ease;}
+.feat-card:hover{box-shadow:var(--shadow-float);transform:translateY(-3px);}
+.feat-num{position:absolute;top:-8px;right:16px;font:800 76px/1 var(--font-body);color:var(--gold-20);pointer-events:none;}
+.feat-card h3,.feat-card p{position:relative;}
+
+/* Launch offer */
+.offer{background:var(--navy-deep);color:var(--cream);}
+.offer-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;}
+@media (max-width:860px){ .offer-inner{grid-template-columns:1fr;} }
+.offer h2{color:var(--cream);}
+.offer p{color:var(--cream-75);max-width:52ch;}
+.offer-card{background:var(--navy);border:1px solid var(--gold-40);border-radius:var(--radius-panel);padding:40px;text-align:center;}
+.offer-card .big{font:800 56px/1 var(--font-body);color:var(--gold);}
+.offer-card .sub{color:var(--cream-70);font:500 14px/20px var(--font-body);margin-top:6px;}
+.leaf-float{position:absolute;width:220px;opacity:.9;pointer-events:none;}
+
+/* Pricing */
+.price-card{background:var(--navy);color:var(--cream);border-radius:var(--radius-panel);padding:var(--gutter);max-width:720px;margin:0 auto;position:relative;overflow:hidden;}
+.price-card .inner{position:relative;z-index:1;padding:48px 40px;}
+.price-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:28px;}
+.price-amount{font:800 56px/1 var(--font-body);color:var(--gold);}
+.price-amount sup{font:600 18px var(--font-body);color:var(--cream-70);}
+.price-term{color:var(--cream-70);font:500 13px/18px var(--font-body);}
+.check-list{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (max-width:560px){ .check-list{grid-template-columns:1fr;} }
+.check-list li{display:flex;gap:10px;align-items:flex-start;font:400 15px/1.5 var(--font-body);color:var(--cream-75);}
+.check-list li .tick{color:var(--gold);flex-shrink:0;}
+.price-note{text-align:center;margin-top:24px;color:var(--navy-70);font:500 14px var(--font-body);}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--navy-15);}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;font:700 17px/1.4 var(--font-body);color:var(--navy);}
+.faq-plus{font:300 26px/1 var(--font-body);color:var(--gold);flex-shrink:0;transition:transform .2s ease;}
+.faq-a{color:var(--navy-70);font:400 15px/1.6 var(--font-body);padding-bottom:22px;max-width:70ch;display:none;}
+.faq-item.open .faq-a{display:block;}
+
+/* Footer */
+.footer{background:var(--navy-deep);color:var(--cream-70);}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;}
+@media (max-width:760px){ .footer-grid{grid-template-columns:1fr;} }
+.footer h4{color:var(--cream);font:700 13px/20px var(--font-body);letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px;}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.footer a{color:var(--cream-70);font:500 14px/20px var(--font-body);}
+.footer a:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid rgba(247,242,232,.12);margin-top:56px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:500 12px/18px var(--font-body);color:var(--cream-50);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap nav-row">
+    <a href="#top" class="lockup" aria-label="Midas Media home">
+      <img class="king" src="assets/img/king-mark.png" alt="">
+      <div>
+        <img class="word" src="assets/img/wordmark-white.png" alt="Midas">
+        <div class="lockup-sub">Media Solutions</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#included">What's included</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary" href="https://wa.me/26776513917?text=LAUNCH" target="_blank" rel="noopener">WhatsApp us <span class="btn-arrow">→</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Brand Starter · Launching 27 Nov</span>
+      <h1 class="h-hero">Consistent content. <span class="gold">Stronger brand.</span></h1>
+      <p class="body-lg">A planned month of posts, stories and reels across two platforms, built on a proper brand kit — for one flat fee. No full-time creative team required.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/26776513917?text=LAUNCH" target="_blank" rel="noopener">Send "LAUNCH" on WhatsApp <span class="btn-arrow">→</span></a>
+        <a class="textlink" href="#offer">See the launch offer <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-slab" aria-hidden="true"></div>
+      <img class="panel-img" src="assets/img/hero-devices.png" alt="Laptop and phone showing a planned social media content grid for a Brand Starter client">
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>20 STATIC POSTS</span><span class="dot">◆</span>
+    <span>4 STORIES</span><span class="dot">◆</span>
+    <span>2 REELS</span><span class="dot">◆</span>
+    <span>2 PLATFORMS MANAGED</span><span class="dot">◆</span>
+    <span>STARTER BRAND KIT</span><span class="dot">◆</span>
+    <span>MONTHLY ANALYTICS</span><span class="dot">◆</span>
+    <span>20 STATIC POSTS</span><span class="dot">◆</span>
+    <span>4 STORIES</span><span class="dot">◆</span>
+    <span>2 REELS</span><span class="dot">◆</span>
+    <span>2 PLATFORMS MANAGED</span><span class="dot">◆</span>
+    <span>STARTER BRAND KIT</span><span class="dot">◆</span>
+    <span>MONTHLY ANALYTICS</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="stack-head">
+      <span class="eyebrow">Why Brand Starter</span>
+      <h2 class="h-section">Most brands don't look weak because of one bad post.<br><span class="gold">They look weak because nothing lines up.</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3 class="h-card">Strategic, not random</h3>
+        <p class="body-sm" style="color:var(--navy-70);font-weight:400;">Content planned a month ahead against a calendar — not whatever's top of mind on posting day.</p>
+      </div>
+      <div class="card">
+        <h3 class="h-card">On-brand, every time</h3>
+        <p class="body-sm" style="color:var(--navy-70);font-weight:400;">A starter brand kit — logo usage, colours and fonts — keeps every post recognisably yours.</p>
+      </div>
+      <div class="card">
+        <h3 class="h-card">Backed by numbers</h3>
+        <p class="body-sm" style="color:var(--navy-70);font-weight:400;">A monthly analytics review shows what's working, so next month improves on this one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES / WHAT'S INCLUDED -->
+<section class="section" id="included" style="background:var(--cream);position:relative;overflow:hidden;">
+  <img class="leaf-float" style="bottom:-8%;right:-3%;top:auto;opacity:.16;transform:rotate(10deg);width:320px;" src="assets/img/leaf-motif.png" alt="" aria-hidden="true">
+  <div class="wrap rel">
+    <div class="stack-head">
+      <span class="eyebrow">What's included</span>
+      <h2 class="h-section">Everything a growing brand needs, <span class="gold">planned a month ahead.</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="feat-card"><span class="feat-num">01</span><h3 class="h-card" style="font-size:22px;">20 static posts</h3><p class="body-sm" style="color:var(--navy-70);font-weight:400;">Designed for your feed, on brand every time.</p></div>
+      <div class="feat-card"><span class="feat-num">02</span><h3 class="h-card" style="font-size:22px;">4 stories</h3><p class="body-sm" style="color:var(--navy-70);font-weight:400;">For promotions, announcements or engagement.</p></div>
+      <div class="feat-card"><span class="feat-num">03</span><h3 class="h-card" style="font-size:22px;">2 reels</h3><p class="body-sm" style="color:var(--navy-70);font-weight:400;">Each with a custom reel cover.</p></div>
+      <div class="feat-card"><span class="feat-num">04</span><h3 class="h-card" style="font-size:22px;">Starter brand kit</h3><p class="body-sm" style="color:var(--navy-70);font-weight:400;">Logo usage, colours and fonts, signed off up front.</p></div>
+      <div class="feat-card"><span class="feat-num">05</span><h3 class="h-card" style="font-size:22px;">Content calendar</h3><p class="body-sm" style="color:var(--navy-70);font-weight:400;">Planned a month ahead — never a last-minute post.</p></div>
+      <div class="feat-card"><span class="feat-num">06</span><h3 class="h-card" style="font-size:22px;">Analytics + 1 ad set</h3><p class="body-sm" style="color:var(--navy-70);font-weight:400;">A monthly review, plus one campaign ad set for a push.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="stack-head">
+      <span class="eyebrow">Who it's for</span>
+      <h2 class="h-section">Built for businesses <span class="gold">showing up for the first time.</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3 class="h-card" style="font-size:22px;">Startups & new businesses</h3>
+        <p class="body-sm" style="color:var(--navy-70);font-weight:400;">Need to look credible from day one, without hiring a full creative team.</p>
+      </div>
+      <div class="card">
+        <h3 class="h-card" style="font-size:22px;">Growing SMEs</h3>
+        <p class="body-sm" style="color:var(--navy-70);font-weight:400;">Outgrown the DIY posts, not ready for a full retainer yet.</p>
+      </div>
+      <div class="card">
+        <h3 class="h-card" style="font-size:22px;">Corporates testing social</h3>
+        <p class="body-sm" style="color:var(--navy-70);font-weight:400;">Want professional content on two platforms before committing further.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section process" id="how-it-works">
+  <div class="wrap">
+    <div class="stack-head">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h-section" style="color:var(--navy);">From first chat to <span style="color:var(--white);">first post.</span></h2>
+    </div>
+    <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+      <div class="step"><span class="step-num">01</span><h3 class="h-sm">Brand discovery</h3><p>A quick WhatsApp chat and a short brief. No sales pitch, just questions.</p></div>
+      <div class="step"><span class="step-num">02</span><h3 class="h-sm">Starter brand kit</h3><p>Logo usage, colours and fonts, signed off before a single post is made.</p></div>
+      <div class="step"><span class="step-num">03</span><h3 class="h-sm">Content, planned</h3><p>A month of posts, stories and reels, planned against a calendar.</p></div>
+      <div class="step"><span class="step-num">04</span><h3 class="h-sm">Posted & reviewed</h3><p>We manage posting on your two platforms, then show you what worked.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAUNCH OFFER -->
+<section class="section offer" id="offer">
+  <img class="leaf-float" style="top:6%;right:4%;" src="assets/img/leaf-motif.png" alt="" aria-hidden="true">
+  <div class="wrap offer-inner rel">
+    <div>
+      <span class="eyebrow gold" style="display:block;margin-bottom:18px;">Launching 27 November</span>
+      <h2 class="h-section">Be one of the first 10.<br><span class="gold">Get 3 posts on us.</span></h2>
+      <p class="body-lg" style="margin-top:22px;">The first 10 businesses to take our free brand survey get 3 extra social posts added to their first month — no strings attached.</p>
+      <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="btn btn-primary" href="https://brief.midasmedia.co.bw/">Take the free brand survey <span class="btn-arrow">→</span></a>
+        <a class="btn btn-ghost" href="https://wa.me/26776513917?text=LAUNCH" target="_blank" rel="noopener">Send "LAUNCH" on WhatsApp <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="big">10</div>
+      <div class="sub">spots at launch</div>
+      <div style="height:1px;background:var(--gold-20);margin:24px 0;"></div>
+      <div class="big" style="font-size:40px;">48hr</div>
+      <div class="sub">reply on requests</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" style="background:var(--white);">
+  <div class="wrap">
+    <div class="stack-head" style="text-align:center;max-width:720px;margin-inline:auto;">
+      <span class="eyebrow" style="display:block;">Brand Starter</span>
+      <h2 class="h-section">One flat fee. <span class="gold">Everything above, every month.</span></h2>
+    </div>
+    <div class="price-card">
+      <div class="gk gk-navy"></div>
+      <div class="inner">
+        <div class="price-top">
+          <div>
+            <div class="price-amount">P3,250<sup>/month</sup></div>
+            <div class="price-term">3-month minimum term</div>
+          </div>
+          <img src="assets/img/wordmark-gold.png" alt="" style="height:22px;opacity:.9;" aria-hidden="true">
+        </div>
+        <ul class="check-list">
+          <li><span class="tick">✓</span> 20 static posts</li>
+          <li><span class="tick">✓</span> 4 stories</li>
+          <li><span class="tick">✓</span> 2 reels, custom covers</li>
+          <li><span class="tick">✓</span> 2 platforms managed</li>
+          <li><span class="tick">✓</span> Starter brand kit</li>
+          <li><span class="tick">✓</span> Content calendar, a month ahead</li>
+          <li><span class="tick">✓</span> Monthly analytics review</li>
+          <li><span class="tick">✓</span> 1 campaign ad set</li>
+          <li><span class="tick">✓</span> 48hr turnaround on requests</li>
+        </ul>
+        <a class="btn btn-primary" href="https://wa.me/26776513917?text=LAUNCH" target="_blank" rel="noopener" style="width:100%;justify-content:center;">Send "LAUNCH" on WhatsApp <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+    <p class="price-note">Need more platforms or faster turnaround? <a class="textlink" style="color:var(--gold);" href="https://wa.me/26776513917?text=Tell%20me%20about%20Brand%20Partner" target="_blank" rel="noopener">Ask about Brand Partner →</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--cream);">
+  <div class="wrap" style="max-width:860px;">
+    <div class="stack-head">
+      <span class="eyebrow">Questions</span>
+      <h2 class="h-section">Good to know <span class="gold">before you send "LAUNCH."</span></h2>
+    </div>
+    <div id="faq-list">
+      <div class="faq-item open" data-faq="f1">
+        <button class="faq-q" aria-expanded="true">
+          <span>What's included in Brand Starter?</span>
+          <span class="faq-plus">–</span>
+        </button>
+        <div class="faq-a">20 static posts, 4 stories, 2 reels with custom covers, a starter brand kit, a content calendar and a monthly analytics review, plus one campaign ad set, across two platforms.</div>
+      </div>
+      <div class="faq-item" data-faq="f2">
+        <button class="faq-q" aria-expanded="false">
+          <span>How long is the minimum term?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-a">Three months. It takes that long to see what's actually working and adjust.</div>
+      </div>
+      <div class="faq-item" data-faq="f3">
+        <button class="faq-q" aria-expanded="false">
+          <span>Which platforms do you manage?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-a">Any two — most businesses pick Facebook and Instagram.</div>
+      </div>
+      <div class="faq-item" data-faq="f4">
+        <button class="faq-q" aria-expanded="false">
+          <span>How fast do you turn things around?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-a">48 hours on requests outside the regular monthly schedule.</div>
+      </div>
+      <div class="faq-item" data-faq="f5">
+        <button class="faq-q" aria-expanded="false">
+          <span>What if Brand Starter isn't enough?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-a">Brand Partner adds more platforms, more content and priority turnaround — ask us on WhatsApp.</div>
+      </div>
+      <div class="faq-item" data-faq="f6">
+        <button class="faq-q" aria-expanded="false">
+          <span>What do you need from me to start?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-a">A quick WhatsApp chat and a short brief. We'll come back with ideas, not a sales pitch.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="section footer" style="padding-block:72px 32px;">
+  <div class="gk gk-navy"></div>
+  <div class="wrap rel">
+    <div class="footer-grid">
+      <div>
+        <div class="lockup" style="margin-bottom:16px;">
+          <img class="king" src="assets/img/king-mark.png" alt="">
+          <div>
+            <img class="word" src="assets/img/wordmark-gold.png" alt="Midas">
+            <div class="lockup-sub" style="color:var(--cream-70);">Media Solutions</div>
+          </div>
+        </div>
+        <p class="body-sm" style="color:var(--cream-70);max-width:32ch;font-weight:400;">Consistent content. Stronger brands.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#included">What's included</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="https://wa.me/26776513917?text=LAUNCH" target="_blank" rel="noopener">WhatsApp: +267 76 513 917</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Midas Media Solutions. All rights reserved.</span>
+      <span>Brand Starter · Launching 27 November 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var sign = item.querySelector('.faq-plus');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      items.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        other.querySelector('.faq-plus').textContent = '+';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        sign.textContent = '–';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
