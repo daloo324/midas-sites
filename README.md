@@ -6,8 +6,11 @@ Static sites for Midas Media Solutions, hosted on Cloudflare Pages.
 |---|---|---|
 | `launch/` | midas-launch | https://launch.midasmedia.co.bw |
 | `brief/` | midas-brief | https://brief.midasmedia.co.bw |
+| `website/` | midas-website | https://midas-website.pages.dev (temporary) |
 
 No build step: each project serves its folder as-is (build command empty, output directory = the folder).
 `brief/` posts to Web3Forms (form "Midas Brand Discovery"), which emails each brief to info@midasmedia.co.bw for the onboarding job.
 
 Until the CNAME records for launch./brief.midasmedia.co.bw are added at Hostinger, the launch page's survey button points to https://midas-brief.pages.dev/. Switch it to https://brief.midasmedia.co.bw/ once that address works.
+
+`website/` is a temporary static build of daloo324/midasmedia2026 (commit 0e41eb8), built with `output: "export"`. It is marked noindex so Google doesn't index it twice. Remove it once the developer puts the real site on midasmedia.co.bw.

@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://midasmedia.co.bw/sitemap.xml

@@ -1,0 +1,4 @@
+:HL["/_next/static/chunks/ee8c134420cf441f.css","style"]
+:HL["/_next/static/media/Greconian-s.p.25c24974.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/_next/static/media/Montserrat_Variable-s.p.e0913c4e.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"buildId":"zKtDLxuEy9bCmEG1l0G_Q","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"about","paramType":null,"paramKey":"about","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
