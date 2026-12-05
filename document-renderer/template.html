@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{doc_name}} {{number}}</title>
+<style>
+@font-face { font-family: Greconian; src: url("fonts/Greconian.ttf"); }
+@font-face { font-family: Montserrat; font-weight: 400; src: url("fonts/Montserrat-Regular.ttf"); }
+@font-face { font-family: Montserrat; font-weight: 500; src: url("fonts/Montserrat-Medium.ttf"); }
+@font-face { font-family: Montserrat; font-weight: 600; src: url("fonts/Montserrat-SemiBold.ttf"); }
+@font-face { font-family: Montserrat; font-weight: 700; src: url("fonts/Montserrat-Bold.ttf"); }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #002333; --navy-soft: #0b3245; --gold: #c79c51; --cream: #f7f2e8;
+  --ink: #002333; --ink-70: rgba(0,35,51,.70); --ink-55: rgba(0,35,51,.55); --line: rgba(0,35,51,.15);
+}
+html, body { width: 210mm; height: 297mm; }
+body { font-family: Montserrat, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; }
+
+/* Header band */
+.band { position: relative; height: 106mm; background: var(--navy); color: #fff; padding: 14mm 18mm 0; overflow: hidden; }
+.band .tex { position: absolute; left: 0; top: 0; width: 210mm; height: 100%; }
+.band > *:not(.tex):not(.meta) { position: relative; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; }
+.lockup { position: relative; height: 14.5mm; }
+.lockup img { height: 14.5mm; width: auto; display: block; }
+.lockup .sub { position: absolute; left: 12.6mm; top: 9mm; white-space: nowrap; font-weight: 500; font-size: 5.6pt; letter-spacing: .26em; color: var(--gold); }
+.docno { text-align: right; }
+.label { font-weight: 600; font-size: 6.4pt; letter-spacing: .3em; text-transform: uppercase; }
+.band .label { color: var(--gold); }
+.docno .val { font-weight: 600; font-size: 10pt; margin-top: 1.6mm; letter-spacing: .04em; }
+.eyebrow { display: flex; align-items: center; gap: 4mm; margin-top: 15mm; color: var(--gold); font-weight: 600; font-size: 7.2pt; letter-spacing: .3em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 14mm; height: .35mm; background: var(--gold); }
+h1 { font-family: Greconian, serif; font-weight: 400; font-size: 34pt; line-height: 1.03; margin-top: 4mm; color: #f7f2e8; text-transform: uppercase; letter-spacing: .01em; }
+h1 em { font-style: normal; color: var(--gold); }
+.lead { font-weight: 400; font-size: 10pt; line-height: 1.6; color: rgba(247,242,232,.78); margin-top: 3.5mm; max-width: 150mm; }
+.meta { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; border-top: 1px solid rgba(247,242,232,.18); padding-top: 4.5mm; }
+.meta .v { font-size: 9pt; line-height: 1.55; margin-top: 2mm; color: #f7f2e8; }
+.meta .sub2 { font-size: 7.4pt; color: rgba(247,242,232,.8); margin-top: .8mm; }
+tfoot tr:not(:last-child) td { border-radius: 0 !important; padding-bottom: 1.6mm; }
+tfoot tr + tr td { padding-top: 1.6mm; }
+tfoot td.per { font-weight: 600; font-size: 8pt; color: var(--ink-70); }
+.terms { list-style: none; margin-top: 1mm; }
+.terms li { position: relative; padding-left: 4.5mm; font-size: 8.2pt; line-height: 1.55; color: var(--ink-70); margin-bottom: 1.6mm; }
+.terms li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; background: var(--gold); border-radius: 50%; }
+.meta .big { font-weight: 700; font-size: 15pt; color: var(--gold); margin-top: 1.2mm; }
+
+/* Body */
+.body { padding: 10mm 18mm 0; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+thead th { background: var(--navy); color: var(--gold); font-weight: 600; font-size: 6.4pt; letter-spacing: .3em; text-transform: uppercase; text-align: left; padding: 3.2mm 4mm; }
+thead th:first-child { border-top-left-radius: 4mm; }
+thead th:last-child { border-top-right-radius: 4mm; text-align: right; }
+tbody td { padding: 3.6mm 4mm; border-bottom: 1px solid var(--line); font-size: 8.6pt; vertical-align: top; }
+td.n { font-weight: 700; width: 11mm; }
+td.item { font-weight: 700; width: 46mm; }
+td.desc { color: var(--ink-70); line-height: 1.5; }
+td.amt { font-weight: 700; text-align: right; white-space: nowrap; width: 30mm; }
+tfoot td { background: var(--cream); padding: 4.2mm 4mm; font-weight: 700; font-size: 10pt; }
+tfoot td:first-child { border-bottom-left-radius: 4mm; }
+tfoot td:last-child { border-bottom-right-radius: 4mm; text-align: right; font-size: 11pt; }
+.fine { font-size: 7pt; color: var(--ink-55); margin-top: 2.5mm; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 7mm; }
+.card { border: 1px solid var(--line); border-radius: 6mm; padding: 5mm 6mm; font-size: 8.2pt; line-height: 1.6; color: var(--ink-70); }
+.card .label { color: var(--ink); margin-bottom: 2mm; }
+.card b { color: var(--ink); font-weight: 700; }
+
+.bank { position: relative; margin-top: 4mm; border: 1px solid var(--line); border-left: 0; border-radius: 0 6mm 6mm 0; padding: 5mm 6mm 5mm 7.5mm; }
+.bank::before { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 1.1mm; background: var(--gold); }
+.bank h3 { font-weight: 700; font-size: 9pt; margin-bottom: 3mm; }
+.bank .grid { display: grid; grid-template-columns: 27mm 66mm 14mm 1fr; column-gap: 2.5mm; row-gap: 2.6mm; align-items: baseline; }
+.bank .label { color: var(--ink-55); font-size: 6pt; }
+.bank .v { font-weight: 700; font-size: 8.8pt; }
+.due { margin-top: 5mm; font-size: 8.2pt; line-height: 1.6; color: var(--ink-70); }
+.due b { color: var(--ink); }
+
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; border-top: 1px solid var(--line); padding-top: 3mm; display: flex; justify-content: space-between; font-weight: 600; font-size: 6pt; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-55); }
+.foot .r { letter-spacing: .08em; text-transform: none; font-weight: 500; }
+/* Compact layout for longer invoices */
+.compact .band { height: 84.8mm; padding-top: 11mm; }
+.compact .eyebrow { margin-top: 9mm; }
+.compact h1 { font-size: 28pt; margin-top: 3mm; }
+.compact .meta { bottom: 7mm; padding-top: 3.5mm; }
+.compact .body { padding-top: 7mm; }
+.compact tbody td { padding: 2.3mm 4mm; font-size: 8.2pt; }
+.compact tfoot td { padding: 3.2mm 4mm; }
+.compact .cards { margin-top: 5mm; }
+.compact .card { padding: 4mm 5.5mm; }
+.compact .bank { padding: 4mm 6mm 4mm 7.5mm; }
+.compact .due { margin-top: 3.5mm; }
+.quote.compact .band { height: 93mm; }
+.quote .lead { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.quote .cards { margin-top: 4mm; }
+.quote .card { padding: 3.4mm 5.5mm; line-height: 1.5; }
+.quote .bank { margin-top: 3.5mm; padding: 3.6mm 6mm 2.4mm 7.5mm; }
+.quote .bank h3 { margin-bottom: 2mm; }
+.quote .terms li { margin-bottom: 1.1mm; line-height: 1.45; }
+.quote .due { margin-top: 3mm; }
+</style>
+</head>
+<body>
+<div class="page {{layout}}">
+  <section class="band">
+    <svg class="tex" viewBox="0 0 793.7 400.6" preserveAspectRatio="none"><defs><pattern id="k" width="40.06" height="40.06" patternUnits="userSpaceOnUse"><path fill="#062b3d" transform="scale(.29378,-.29378)" d="M0 0V-122.742H13.636V-13.638H109.092V-81.828H68.182V-68.19H95.455V-27.276H27.273V-122.742H136.364V-109.104H40.91V-40.914H81.818V-54.552H54.545V-95.466H122.728V0Z"/></pattern></defs><rect width="793.7" height="400.6" fill="url(#k)"/></svg>
+    <div class="top">
+      <div class="lockup"><img src="lockup.svg" alt="Midas Media Solutions"><div class="sub">MEDIA SOLUTIONS</div></div>
+      <div class="docno"><div class="label">{{lbl_no}}</div><div class="val">{{number}}</div></div>
+    </div>
+    <div class="eyebrow">{{eyebrow}}</div>
+    <h1>{{heading_html}}</h1>
+    <p class="lead">{{lead}}</p>
+    <div class="meta">
+      <div><div class="label">{{lbl_to}}</div><div class="v">{{contact_line}}{{client}}</div></div>
+      <div><div class="label">{{lbl_date}}</div><div class="v">{{date}}</div></div>
+      <div><div class="label">{{lbl_due}}</div><div class="v">{{due_date}}</div></div>
+      <div><div class="label">{{lbl_total}}</div><div class="big">{{big_total}}</div>{{big_sub}}</div>
+    </div>
+  </section>
+
+  <section class="body">
+    <table>
+      <thead><tr><th>#</th><th>Item</th><th>Details</th><th>BWP</th></tr></thead>
+      <tbody>{{rows}}</tbody>
+      <tfoot>{{foot_rows}}</tfoot>
+    </table>
+    <p class="fine">All amounts in Botswana Pula. No VAT charged: Midas Media is not VAT-registered.</p>
+
+    <div class="cards">
+      <div class="card"><div class="label">{{lbl_to}}</div>{{billed_to_html}}</div>
+      <div class="card"><div class="label">From</div>{{from_html}}<br>+267 76 513 917<br>info@midasmedia.co.bw</div>
+    </div>
+
+{{payment_html}}
+  </section>
+
+  <footer class="foot"><span>Midas Media · {{doc_name}} {{number}}</span><span class="r">Flynn Kagiso Holdings (Pty) Ltd t/a Midas Media Solutions · UIN BW00009286630</span></footer>
+</div>
+</body>
+</html>
