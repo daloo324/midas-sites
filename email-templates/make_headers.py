@@ -4,6 +4,7 @@ HEADERS = {
  "invoice":  ("INVOICE · MIDAS MEDIA", "Your monthly", "invoice"),
  "reminder": ("PAYMENT REMINDER", "A friendly", "reminder"),
  "welcome":  ("WELCOME ABOARD", "Welcome to", "Midas"),
+ "quote":    ("YOUR PROPOSAL", "Your brand", "quote"),
 }
 TPL = """<!doctype html><html><head><style>
 @font-face{font-family:Greconian;src:url(fonts/Greconian.ttf)}

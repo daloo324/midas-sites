@@ -106,12 +106,26 @@ WELCOME = shell("Welcome to Midas Media, {client}", "welcome", "Welcome aboard, 
   + p("Please quote your client reference whenever you contact us. Questions? WhatsApp, call or simply reply to this email.", f"color:{MUTED};font-size:14px;")
   + signoff("The Midas Media team"))
 
+QUOTE = shell("Your quote from Midas Media", "quote", "Your quote {number} from Midas Media, valid until {valid_until}.",
+    p("Good day,")
+  + p("Thank you for telling us about <strong>{client}</strong>. Based on your brief, here's what we recommend to get your brand looking its best.")
+  + stats([("Once-off","{once_total}"),("Then monthly","{monthly_total}"),("Valid until","{valid_until}")])
+  + button("View your quote","{quote_link}")
+  + f'<div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:{GOLD};font-weight:600;margin:8px 0 14px;">How to accept</div>'
+  + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">'
+  + STEP(1,"Say yes","Reply to this email or WhatsApp us on +267 76 513 917.")
+  + STEP(2,"Deposit invoice","We confirm your start date and send your deposit invoice.")
+  + STEP(3,"Kick-off","We book a short kick-off call and get started on your brand.")
+  + "</table>"
+  + p("Questions, or want something adjusted? Just reply. We're happy to tailor it to you. Quote reference: <strong>{number}</strong>.", f"color:{MUTED};font-size:14px;")
+  + signoff("The Midas Media team"))
+
 QUESTIONNAIRE_BLOCK = button("Complete your brand questionnaire","{questionnaire_link}")
 
 SAMPLE = {"client":"Tembo Bar","contact":"Othusitse Tembo","client_ref":"MM-2026-005","service":"Brand Starter","number":"MMS-INV-2701-04",
  "period":"January 2027","amount":"P3,250","due_date":"11 January 2027","invoice_link":"https://drive.google.com/",
  "bank_account_name":"Flynn Kagiso Holdings (Pty) Ltd","bank_name":"FNB","bank_account_number":"63214056277","bank_branch":"Pilane (Mochudi) · 288767",
- "questionnaire_link":"https://midas-brief.pages.dev/"}
+ "questionnaire_link":"https://midas-brief.pages.dev/", "once_total":"P2,500","monthly_total":"P3,250/month","valid_until":"19 December 2026","quote_link":"https://drive.google.com/"}
 
 def fill(t, d):
     for k,v in d.items(): t = t.replace("{"+k+"}", v)
@@ -119,7 +133,7 @@ def fill(t, d):
 
 if __name__ == "__main__":
     out = pathlib.Path("build"); out.mkdir(exist_ok=True)
-    for name, t in [("invoice",INVOICE),("reminder",REMINDER),("welcome",WELCOME)]:
+    for name, t in [("invoice",INVOICE),("reminder",REMINDER),("welcome",WELCOME),("quote",QUOTE)]:
         (out/f"{name}.html").write_text(t)
         d = dict(SAMPLE);
         if name=="welcome": t = t.replace("{questionnaire_block}", fill(QUESTIONNAIRE_BLOCK, d))
