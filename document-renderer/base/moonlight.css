@@ -1,0 +1,94 @@
+/* Midas Media — shared document base (Moonlight, Dec 2026).
+   Every Midas document (invoice, quote, rate card, proposal, lead-gen strategy, questionnaire PDF)
+   links this file. Change a colour here, rebuild, and every document follows. */
+@font-face { font-family: Greconian; src: url("fonts/Greconian.ttf"); }
+@font-face { font-family: Montserrat; font-weight: 400; src: url("fonts/Montserrat-Regular.ttf"); }
+@font-face { font-family: Montserrat; font-weight: 500; src: url("fonts/Montserrat-Medium.ttf"); }
+@font-face { font-family: Montserrat; font-weight: 600; src: url("fonts/Montserrat-SemiBold.ttf"); }
+@font-face { font-family: Montserrat; font-weight: 700; src: url("fonts/Montserrat-Bold.ttf"); }
+
+:root {
+  /* Grounds */
+  --navy: #0b1e46; --navy-deep: #071330; --navy-soft: #13285a;
+  --mist: #e9edf3; --starlight: #eef1f7; --white: #ffffff;
+  /* Gold: bright on dark grounds only; gold-ink for gold on light grounds */
+  --gold: #e4bc6a; --gold-light: #edd08f; --gold-ink: #7d5a1c;
+  /* Text */
+  --ink: #0b1e46; --slate: #4a5878; --muted: #a9b4cc;
+  --ink-70: rgba(11,30,70,.70); --ink-55: rgba(11,30,70,.58);
+  --navy-20: rgba(11,30,70,.20); --navy-15: rgba(11,30,70,.15);
+  --star-80: rgba(238,241,247,.80); --star-70: rgba(238,241,247,.70); --star-18: rgba(238,241,247,.18);
+  --gold-40: rgba(228,188,106,.40); --gold-20: rgba(228,188,106,.20);
+  /* King-key texture on navy */
+  --tex: #0f2451;
+  --font-display: Greconian, Georgia, serif;
+  --font-body: Montserrat, system-ui, sans-serif;
+}
+
+/* Rules (from the design system README):
+   - Bright gold never on mist or white; use --gold-ink there.
+   - Never white on gold; navy on gold.
+   - Greconian for short headings only — never numbers, phones or emails.
+   - One highlighted phrase per heading: the last word(s) in <em>. */
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; }
+body { font-family: var(--font-body); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--white); page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.page.on-mist { background: var(--mist); }
+.page.on-navy { background: var(--navy); color: var(--starlight); }
+
+/* Small caps label */
+.label { font-weight: 600; font-size: 6.4pt; letter-spacing: .3em; text-transform: uppercase; }
+
+/* Eyebrow with a rule in front */
+.eyebrow { display: flex; align-items: center; gap: 4mm; font-weight: 600; font-size: 7.2pt; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-ink); }
+.eyebrow::before { content: ""; width: 14mm; height: .35mm; background: currentColor; }
+.on-navy .eyebrow, .band .eyebrow { color: var(--gold); }
+
+/* Headings */
+.display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 1.03; letter-spacing: .01em; color: var(--navy); }
+.display em { font-style: normal; color: var(--gold-ink); }
+.on-navy .display, .band .display { color: var(--starlight); }
+.on-navy .display em, .band .display em { color: var(--gold); }
+.lead { font-size: 10pt; line-height: 1.6; color: var(--slate); }
+.on-navy .lead, .band .lead { color: var(--star-80); }
+
+/* Navy letterhead band with the king-key texture */
+.band { position: relative; background: var(--navy); color: var(--starlight); padding: 14mm 18mm 0; overflow: hidden; }
+.band .tex { position: absolute; left: 0; top: 0; width: 210mm; height: 100%; }
+.band > *:not(.tex):not(.meta) { position: relative; }
+.band .label { color: var(--gold); }
+
+/* Lockup: king + MIDAS (on-navy SVG) with MEDIA SOLUTIONS set in Montserrat */
+.lockup { position: relative; height: 14.5mm; }
+.lockup img { height: 14.5mm; width: auto; display: block; }
+.lockup .sub { position: absolute; left: 12.6mm; top: 9mm; white-space: nowrap; font-weight: 500; font-size: 5.6pt; letter-spacing: .26em; color: var(--gold); }
+
+/* Cards, panels, rules */
+.card { border: 1px solid var(--navy-15); border-radius: 6mm; padding: 5mm 6mm; font-size: 8.2pt; line-height: 1.6; color: var(--slate); background: var(--white); }
+.card .label { color: var(--ink); margin-bottom: 2mm; }
+.card b { color: var(--ink); font-weight: 700; }
+.panel-mist { background: var(--mist); border-radius: 6mm; }
+.rule-left { position: relative; border: 1px solid var(--navy-15); border-left: 0; border-radius: 0 6mm 6mm 0; padding: 5mm 6mm 5mm 7.5mm; }
+.rule-left::before { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 1.1mm; background: var(--gold-ink); }
+.dots { list-style: none; }
+.dots li { position: relative; padding-left: 4.5mm; font-size: 8.2pt; line-height: 1.55; color: var(--slate); margin-bottom: 1.6mm; }
+.dots li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; background: var(--gold-ink); border-radius: 50%; }
+
+/* Tables: navy head with gold labels, mist total row */
+table.mm { width: 100%; border-collapse: separate; border-spacing: 0; }
+table.mm thead th { background: var(--navy); color: var(--gold); font-weight: 600; font-size: 6.4pt; letter-spacing: .3em; text-transform: uppercase; text-align: left; padding: 3.2mm 4mm; }
+table.mm thead th:first-child { border-top-left-radius: 4mm; }
+table.mm thead th:last-child { border-top-right-radius: 4mm; text-align: right; }
+table.mm tbody td { padding: 3.6mm 4mm; border-bottom: 1px solid var(--navy-15); font-size: 8.6pt; vertical-align: top; }
+table.mm tfoot td { background: var(--mist); padding: 4.2mm 4mm; font-weight: 700; font-size: 10pt; color: var(--navy); }
+table.mm tfoot td:first-child { border-bottom-left-radius: 4mm; }
+table.mm tfoot td:last-child { border-bottom-right-radius: 4mm; text-align: right; font-size: 11pt; }
+
+/* Legal footer on every page */
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; border-top: 1px solid var(--navy-15); padding-top: 3mm; display: flex; justify-content: space-between; gap: 6mm; font-weight: 600; font-size: 6pt; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-55); }
+.foot .r { letter-spacing: .06em; text-transform: none; font-weight: 500; text-align: right; }
+.on-navy .foot { border-top-color: var(--star-18); color: var(--star-70); }

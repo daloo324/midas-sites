@@ -1,0 +1,30 @@
+{
+  "title": "Rate card",
+  "effective": "December 2026",
+  "lead": "Clear prices for clean, consistent brands. Everything in Botswana Pula.",
+  "groups": [
+    {"name": "Brand identity", "note": "Once-off", "items": [
+      {"service": "Brand identity", "price": 2500, "billing": "once",
+       "desc": "Logo in all colours and formats, brand sheet, 3 social posts, business card and letterhead.",
+       "terms": "50% deposit to start, 50% on delivery. Two revision rounds."},
+      {"service": "Brand identity + guidelines", "price": 3440, "billing": "once",
+       "desc": "Logo in all colours and formats, stationery set and a brand guidelines document.",
+       "terms": "40% deposit, 30% at concept sign-off, 30% on delivery. Two revision rounds."}
+    ]},
+    {"name": "Social media retainers", "note": "Monthly, 3-month minimum", "items": [
+      {"service": "Brand Starter", "price": 3250, "billing": "monthly",
+       "desc": "20 posts, 4 stories, 2 reels with covers, 2 platforms, starter brand kit, content calendar, monthly analytics, 1 campaign ad set.",
+       "terms": "Billed monthly in advance on the 1st."},
+      {"service": "Brand Partner", "price": null, "billing": "monthly",
+       "desc": "40 posts, 16 stories, 8 reels with covers, 3+ platforms, full brand identity system, strategy, 3 campaign sets, static ad creative, priority 24-hour turnaround.",
+       "terms": "Billed monthly in advance on the 1st."}
+    ]},
+    {"name": "Growth", "note": "Once-off", "items": [
+      {"service": "Lead generation strategy", "price": null, "billing": "once",
+       "desc": "A researched plan for your business: targets, channels, offers and scripts. Included in Brand Partner.",
+       "terms": "50% deposit to start, 50% on delivery."}
+    ]}
+  ],
+  "offer": "Launch offer: 3 extra social posts in your first month for our first 10 survey businesses.",
+  "fine": "All amounts in Botswana Pula. No VAT charged: Midas Media is not VAT-registered. Prices valid until replaced by a newer rate card."
+}

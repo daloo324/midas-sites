@@ -80,7 +80,7 @@ def build_html(d):
         terms = "".join("<li>{}</li>".format(esc(t)) for t in d.get("terms", [])[:4])
         accept = d.get("accept_note") or ("To accept, simply reply to this email or WhatsApp <b>+267 76 513 917</b>. "
                                           "We'll confirm your start date and send your deposit invoice.")
-        payment_html = ('<div class="bank"><h3>Terms</h3><ul class="terms">{}</ul></div>'
+        payment_html = ('<div class="bank rule-left"><h3>Terms</h3><ul class="terms dots">{}</ul></div>'
                         '<p class="due">This quote is valid until <b>{}</b>. {}</p>').format(
                             terms, esc(d["valid_until"]), accept if d.get("accept_note") is None else esc(accept))
         labels = dict(doc_name="Quote", lbl_no="Quote no.", eyebrow="Quote · " + esc(d["date"]), lbl_to="Prepared for",
@@ -89,7 +89,7 @@ def build_html(d):
     else:
         big_total, big_sub = pula(total), ""
         foot = '<tr><td></td><td colspan="2">Total due</td><td>{}</td></tr>'.format(pula(total))
-        payment_html = """    <div class="bank">
+        payment_html = """    <div class="bank rule-left">
       <h3>Banking details</h3>
       <div class="grid">
         <div class="label">Account name</div><div class="v">{a}</div>
