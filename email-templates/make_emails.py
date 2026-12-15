@@ -127,7 +127,7 @@ QUESTIONNAIRE_BLOCK = button("Complete your brand questionnaire","{questionnaire
 SAMPLE = {"client":"Tembo Bar","contact":"Othusitse Tembo","client_ref":"MM-2026-005","service":"Brand Starter","number":"MMS-INV-2701-04",
  "period":"January 2027","amount":"P3,250","due_date":"11 January 2027","invoice_link":"https://drive.google.com/",
  "bank_account_name":"Flynn Kagiso Holdings (Pty) Ltd","bank_name":"FNB","bank_account_number":"[sample]","bank_branch":"Pilane (Mochudi) · 288767",
- "questionnaire_link":"https://midas-brief.pages.dev/", "once_total":"P2,500","monthly_total":"P3,250/month","valid_until":"29 December 2026","quote_link":"https://drive.google.com/"}
+ "questionnaire_link":"https://midasmedia.co.bw/brief/", "once_total":"P2,500","monthly_total":"P3,250/month","valid_until":"29 December 2026","quote_link":"https://drive.google.com/"}
 
 def fill(t, d):
     for k,v in d.items(): t = t.replace("{"+k+"}", v)
